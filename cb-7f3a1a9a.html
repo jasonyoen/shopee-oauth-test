@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Shopee OAuth Callback</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  body{font-family:system-ui,Segoe UI,Arial;margin:24px}
+  pre{background:#f7f7f7;border:1px solid #ddd;padding:12px;white-space:pre-wrap}
+  .ok{color:#0a7f3f} .warn{color:#b4690e}
+</style>
+<h2>Shopee OAuth Callback</h2>
+<p class="warn">For testing only. Do not store tokens here.</p>
+<pre id="out">Reading query...</pre>
+<script>
+  const q = new URLSearchParams(location.search);
+  const data = {
+    code: q.get('code') || '',
+    shop_id: q.get('shop_id') || '',
+    main_account_id: q.get('main_account_id') || '',
+    state: q.get('state') || ''
+  };
+  document.getElementById('out').textContent =
+    "code: " + data.code + "\n" +
+    "shop_id: " + data.shop_id + "\n" +
+    "main_account_id: " + data.main_account_id + "\n" +
+    "state: " + data.state + "\n\n" +
+    "Copy the values above and exchange the code for tokens with Postman/cURL on your PC.";
+</script>
